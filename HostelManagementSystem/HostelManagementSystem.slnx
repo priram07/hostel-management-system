@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="HostelAPI/HostelAPI.csproj" />
+  <Project Path="HostelWeb/HostelWeb.csproj" />
+</Solution>
