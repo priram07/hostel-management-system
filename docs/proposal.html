@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Hostel Management System - Project Plan</title><style>
+@page{size:A4;margin:19mm 19mm 20mm;
+@bottom-left{content:"Hostel Management System - Project Plan";font:7.5pt Arial;color:#667788;border-top:.6pt solid #c9d6e0;width:50%}
+@bottom-right{content:"Page " counter(page);font:7.5pt Arial;color:#667788;border-top:.6pt solid #c9d6e0;width:50%}}
+*{box-sizing:border-box}
+body{font:8.8pt/1.42 Arial,Helvetica,sans-serif;color:#000;margin:0;-webkit-print-color-adjust:exact}
+h1{font-size:21pt;color:#17365d;text-align:center;margin:8mm 0 2mm}
+.sub{text-align:center;color:#5a6b7b;font-size:9.5pt;margin:0 0 6mm}
+h2{font-size:14pt;color:#17365d;margin:5mm 0 2mm;break-after:avoid}
+h3{font-size:10.3pt;color:#1f4e79;margin:3mm 0 1.4mm;break-after:avoid}
+p{margin:0 0 2mm}ul,ol{margin:0 0 2mm;padding-left:4.5mm}li{margin-bottom:1.3mm;break-inside:avoid}
+ol li::marker{font-weight:bold}
+table{width:99.6%;border-collapse:collapse;margin:0 0 2.5mm;font-size:8pt}
+th,td{border:.6pt solid #a9bccb;padding:1.55mm 2mm;text-align:left}th{background:#dce6f0}
+tr{break-inside:avoid}tr:nth-child(odd) td{background:#f7f9fb}td:first-child{width:17%}
+pre{font:8pt/1.4 "Courier New",monospace;margin:0 0 2mm 3mm;color:#333;break-inside:avoid}
+</style></head><body>
+<h1>HOSTEL MANAGEMENT SYSTEM</h1><p class="sub">Project Overview, Requirements, Architecture &amp; Development Guideline</p>
+<h2>1. Overall Idea</h2>
+<p>A web system where the <b>Admin</b> runs the hostel, the <b>Warden</b> handles daily work, and <b>Students</b> manage their own stay. The project follows the same structure as earlier projects:</p>
+<ul><li><b>HostelAPI:</b> An ASP.NET Core Web API using EF Core (Code First) with SQL Server, DTOs, simple handwritten mappers and a service layer.</li>
+<li><b>HostelWeb:</b> An ASP.NET Core MVC project with Razor views. It calls the API using HttpClient and handles login, session and cookies.</li></ul>
+<h2>2. Roles and Permissions</h2>
+<table><tr><th>Role<th>Permissions</tr>
+<tr><td><b>Admin</b><td>Everything: manage users (including creating wardens), rooms, students, allocations, payments, complaints and notices.</tr>
+<tr><td><b>Warden</b><td>Manage students and rooms, allocate rooms, record payments, handle complaints and post notices.</tr>
+<tr><td><b>Student</b><td>Register; view own profile, room, payments and notices; submit complaints.</tr></table>
+<h2>3. Main Modules</h2>
+<table><tr><th>Module<th>Main fields</tr>
+<tr><td>User<td>Username, PasswordHash, Role (Admin, Warden, Student), StudentId (only for students)</tr>
+<tr><td>Student<td>Name, Email, Phone, Department, GuardianName, GuardianPhone, Address, JoiningDate</tr>
+<tr><td>Room<td>RoomNo, Floor, Type (Single, Double, Triple), Capacity, MonthlyRent</tr>
+<tr><td>Allocation<td>StudentId, RoomId, FromDate, ToDate (optional)</tr>
+<tr><td>Payment<td>StudentId, Month, Amount, Status (Pending, Paid), PaidDate (empty until paid)</tr>
+<tr><td>Complaint<td>StudentId, Title, Description, Status (Open, In progress, Resolved)</tr>
+<tr><td>Notice<td>Title, Message, PostedDate</tr></table>
+<p>Student, Room, Allocation, Payment and Notice have full Create, Read, Update and Delete. Users can be listed, created and deleted. Students create complaints, and staff update the status or delete them. Occupied beds are calculated from the allocations, so a room has no stored status.</p>
+<h2>4. Validation</h2>
+<h3>Basic validation</h3>
+<ul><li>Use Required, StringLength, EmailAddress, Range (for example, rent must be above 0), and a phone-number RegularExpression.</li></ul>
+<h3>Custom validation attributes</h3>
+<ul><li>JoiningDate cannot be in the future.</li><li>The allocation end date must be after the start date.</li></ul>
+<h3>Business rules in the service layer</h3>
+<ul><li>Room number, username and student email must be unique.</li><li>A room cannot be allocated beyond its capacity.</li><li>A student cannot have two active allocations.</li><li>A student cannot have two payments for the same month.</li><li>A student or room that is in use cannot be deleted.</li></ul>
+<p><b>Where to validate:</b> Validate on the server side through DTOs and models, and show browser-side messages using asp-validation-for and jQuery validation. When a business rule fails, the API returns a message and the website shows it on the form.</p>
+<h2>5. Authentication, Authorization, Session and Cookies</h2>
+<ul><li><b>Login:</b> The website checks the username and password against the API. Passwords are stored as hashes using the built-in PasswordHasher, never as plain text.</li>
+<li><b>Registration:</b> Public registration always creates a Student account. Only the Admin can create wardens.</li>
+<li><b>Session:</b> Store the username, role and StudentId after login. Clear the session on logout.</li>
+<li><b>Cookie:</b> An HttpOnly "Remember me" cookie remembers only the username and fills it in on the login page.</li>
+<li><b>Authorization:</b> Each protected action checks the session first. Users who are not logged in go to the Login page, and users with the wrong role go to the Access Denied page.</li>
+<li><b>Data access:</b> A student may open only their own records. StudentId always comes from the session, never from the URL.</li></ul>
+<h2>6. Razor View Pages</h2>
+<h3>Account pages</h3><ul><li>Login, Register (for students), Profile (for students) and Access Denied.</li></ul>
+<h3>Dashboard</h3><ul><li>Staff see total rooms, vacant rooms, students, pending payments and open complaints. Students see their room, pending payments and open complaints. Everyone sees the latest notices.</li></ul>
+<h3>Lists and forms</h3><ul><li>JavaScript search and filter for Students, Rooms (by type) and Payments (by month).</li><li>Create and Edit forms for the modules that need them.</li><li>Use dropdowns in forms, such as rooms in an allocation form and students in a payment form.</li></ul>
+<h3>Student portal</h3><ul><li>My Room, My Payments, My Complaints and Notices.</li></ul>
+<h2>7. Web API</h2>
+<p>Create REST endpoints: api/Rooms, api/Students, api/Users, api/Allocations, api/Payments, api/Complaints, api/Notices, api/Auth/login and api/Auth/register. Test the endpoints with Scalar.</p>
+<p>Login and role checks are done in the website. The API has no login check of its own, so it is meant to run only on the local computer for this course project.</p>
+<h2>8. Third-Party API</h2>
+<p><b>Google reCAPTCHA</b> protects the login page. The website sends the reCAPTCHA response to Google for checking before it tries to log the user in. The keys are kept in appsettings.json, and Google's published test keys are used during development.</p>
+<p>Online payment is not included. The Admin or Warden records payments by hand.</p>
+<h2>9. Folder Structure</h2>
+<pre>HostelManagementSystem/
+    HostelAPI/   Models, DTOs, Mapping, Data, Repository, Validation, Controllers, Migrations
+    HostelWeb/   Controllers, Models, Views, Services (reCAPTCHA), wwwroot/js</pre>
+<h2>10. Guideline: How to Start</h2>
+<ol><li><b>Plan first:</b> List the entities and finalize the roles and pages.</li>
+<li><b>Create the solution:</b> Create the two projects and install packages for EF Core SQL Server, Scalar and Newtonsoft.Json.</li>
+<li><b>Create the database:</b> Write the seven model classes and the DbContext, then create one migration.</li>
+<li><b>Build one module end to end first:</b> Start with Room: DTO, mapper, service, API controller, then MVC pages. Reuse this pattern for the other modules, including their validation and business rules.</li>
+<li><b>Add login:</b> Add a seeded Admin, API login, session and role checks.</li>
+<li><b>Add the other modules:</b> Recommended order: Student, Allocation, Payment, Complaint, Notice.</li>
+<li><b>Build the dashboard:</b> Add dashboard cards and JavaScript search and filter.</li>
+<li><b>Add the extras:</b> Add the Remember me cookie and Google reCAPTCHA.</li>
+<li><b>Test and polish:</b> Test every role on every page, check validation messages, and write a short README with demo data.</li></ol>
+<p style="margin-top:4mm"><b>Implementation reminder:</b> Build and test one complete module at a time. Keep authorization checks and student-specific data filtering on the server; hiding links in the UI is not sufficient.</p>
+</body></html>
