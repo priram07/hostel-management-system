@@ -1,8 +1,9 @@
 {
   "ExpandedNodes": [
     "",
-    "\\WebApplication1"
+    "\\HostelManagementSystem",
+    "\\HostelManagementSystem\\HostelAPI",
+    "\\HostelManagementSystem\\HostelWeb"
   ],
-  "SelectedNode": "\\WebApplication1",
   "PreviewInSolutionExplorer": false
 }

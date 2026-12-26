@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("HostelWeb")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+db594b5b31d6d5a9824f3f48ada14a72146539c7")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3af7bac2025fc898f7ba40c0bb4119e0fc39f0cb")]
 [assembly: System.Reflection.AssemblyProductAttribute("HostelWeb")]
 [assembly: System.Reflection.AssemblyTitleAttribute("HostelWeb")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
