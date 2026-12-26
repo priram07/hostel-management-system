@@ -1,0 +1,7 @@
+# Visual Studio and build files
+.vs/
+bin/
+obj/
+
+# Project plan (local only)
+docs/
