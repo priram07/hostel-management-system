@@ -1,11 +1,14 @@
 {
   "ExpandedNodes": [
     "",
+    "\\docs",
     "\\HostelManagementSystem",
     "\\HostelManagementSystem\\HostelAPI",
     "\\HostelManagementSystem\\HostelAPI\\Controllers",
-    "\\HostelManagementSystem\\HostelAPI\\Data"
+    "\\HostelManagementSystem\\HostelAPI\\Data",
+    "\\HostelManagementSystem\\HostelAPI\\Migrations",
+    "\\HostelManagementSystem\\HostelWeb"
   ],
-  "SelectedNode": "\\HostelManagementSystem\\HostelAPI\\Controllers",
+  "SelectedNode": "\\HostelManagementSystem\\HostelAPI",
   "PreviewInSolutionExplorer": false
 }
