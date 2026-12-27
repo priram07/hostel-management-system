@@ -19,6 +19,13 @@ namespace HostelWeb.Controllers
 
         private int StudentId => HttpContext.Session.GetInt32("StudentId") ?? 0;
 
+        public IActionResult MyProfile()
+        {
+            var student = _api.Get<StudentReadDTO>("Students/" + StudentId);
+
+            return View(student);
+        }
+
         public IActionResult MyRoom()
         {
             var allocations = _api.Get<List<AllocationReadDTO>>("Allocations/student/" + StudentId) ?? new List<AllocationReadDTO>();

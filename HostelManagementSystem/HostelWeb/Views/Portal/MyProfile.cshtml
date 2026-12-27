@@ -1,0 +1,26 @@
+@model StudentReadDTO?
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<h1 class="h3 mb-3">My Profile</h1>
+@if (Model == null)
+{
+    <div class="alert alert-info">Your student record was not found. Please contact the admin.</div>
+}
+else
+{
+    <div class="card mb-4 col-lg-6"><div class="card-body">
+        <h2 class="h5">@Model.Name</h2>
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Email</dt><dd class="col-sm-8">@Model.Email</dd>
+            <dt class="col-sm-4">Phone</dt><dd class="col-sm-8">@Model.Phone</dd>
+            <dt class="col-sm-4">Department</dt><dd class="col-sm-8">@Model.Department</dd>
+            <dt class="col-sm-4">Joining date</dt><dd class="col-sm-8">@Model.JoiningDate.ToString("yyyy-MM-dd")</dd>
+            <dt class="col-sm-4">Guardian name</dt><dd class="col-sm-8">@Model.GuardianName</dd>
+            <dt class="col-sm-4">Guardian phone</dt><dd class="col-sm-8">@Model.GuardianPhone</dd>
+            <dt class="col-sm-4">Address</dt><dd class="col-sm-8">@Model.Address</dd>
+        </dl>
+    </div></div>
+    <p class="text-muted">If anything is wrong, please contact the admin.</p>
+}
