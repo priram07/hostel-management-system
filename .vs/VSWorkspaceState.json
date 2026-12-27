@@ -9,6 +9,6 @@
     "\\HostelManagementSystem\\HostelAPI\\Migrations",
     "\\HostelManagementSystem\\HostelWeb"
   ],
-  "SelectedNode": "\\HostelManagementSystem\\HostelAPI",
+  "SelectedNode": "\\HostelManagementSystem\\HostelAPI\\Data\\AppDbContext.cs",
   "PreviewInSolutionExplorer": false
 }
