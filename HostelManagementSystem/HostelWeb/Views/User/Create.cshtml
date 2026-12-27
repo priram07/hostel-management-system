@@ -1,0 +1,45 @@
+@model UserCreateDTO
+@{ ViewData["Title"] = "Add user"; }
+
+<h1 class="h3 mb-3">Add user</h1>
+<form asp-action="Create" method="post" class="col-lg-6">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Username" class="form-label"></label>
+        <input asp-for="Username" class="form-control" />
+        <span asp-validation-for="Username" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Password" class="form-label"></label>
+        <input asp-for="Password" type="password" class="form-control" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Role" class="form-label"></label>
+        <select asp-for="Role" class="form-select" asp-items="@((SelectList)ViewBag.Roles)">
+            <option value="">-- Select role --</option>
+        </select>
+        <span asp-validation-for="Role" class="text-danger"></span>
+    </div>
+    <div class="mb-3" id="studentBox">
+        <label asp-for="StudentId" class="form-label"></label>
+        <select asp-for="StudentId" class="form-select" asp-items="@((SelectList)ViewBag.Students)">
+            <option value="">-- Select student --</option>
+        </select>
+        <span asp-validation-for="StudentId" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Add user</button>
+    <a asp-action="Index" class="btn btn-link">Back to list</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // the student dropdown is only needed for the Student role
+        const role = document.getElementById('Role');
+        const studentBox = document.getElementById('studentBox');
+        function toggleStudent() { studentBox.hidden = role.value !== 'Student'; }
+        role.addEventListener('change', toggleStudent);
+        toggleStudent();
+    </script>
+}

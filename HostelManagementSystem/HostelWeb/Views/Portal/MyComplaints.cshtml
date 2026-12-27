@@ -1,0 +1,40 @@
+@model MyComplaintsViewModel
+@{ ViewData["Title"] = "My Complaints"; }
+
+<h1 class="h3 mb-3">My Complaints</h1>
+
+<div class="card mb-4 col-lg-8"><div class="card-body">
+    <h2 class="h5">New complaint</h2>
+    <form asp-action="MyComplaints" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="NewComplaint.Title" class="form-label"></label>
+            <input asp-for="NewComplaint.Title" class="form-control" />
+            <span asp-validation-for="NewComplaint.Title" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="NewComplaint.Description" class="form-label"></label>
+            <textarea asp-for="NewComplaint.Description" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="NewComplaint.Description" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit complaint</button>
+    </form>
+</div></div>
+
+<table class="table table-striped">
+    <thead><tr><th>Title</th><th>Description</th><th>Status</th></tr></thead>
+    <tbody>
+        @foreach (var x in Model.Complaints)
+        {
+            <tr>
+                <td>@x.Title</td>
+                <td>@x.Description</td>
+                <td><span class="badge @(x.Status == "Resolved" ? "bg-success" : x.Status == "Open" ? "bg-danger" : "bg-warning text-dark")">@x.Status</span></td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

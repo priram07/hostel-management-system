@@ -1,8 +1,49 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
-}
+@model StaffDashboardViewModel
+@{ ViewData["Title"] = "Dashboard"; }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<h1 class="h3 mb-3">Dashboard</h1>
+<div class="row g-3">
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="card text-center h-100"><div class="card-body">
+            <div class="display-6">@Model.Students</div><div class="text-muted">Students</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="card text-center h-100"><div class="card-body">
+            <div class="display-6">@Model.Rooms</div><div class="text-muted">Rooms</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="card text-center h-100"><div class="card-body">
+            <div class="display-6">@Model.AvailableRooms</div><div class="text-muted">Rooms with free bed</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="card text-center h-100"><div class="card-body">
+            <div class="display-6">@Model.ActiveAllocations</div><div class="text-muted">Active allocations</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="card text-center h-100"><div class="card-body">
+            <div class="display-6">@Model.PendingPayments</div><div class="text-muted">Pending payments</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="card text-center h-100"><div class="card-body">
+            <div class="display-6">@Model.OpenComplaints</div><div class="text-muted">Open complaints</div>
+        </div></div>
+    </div>
 </div>
+
+<h2 class="h5 mt-4">Latest notices</h2>
+@if (Model.Notices.Count == 0)
+{
+    <p class="text-muted">No notices yet.</p>
+}
+@foreach (var n in Model.Notices)
+{
+    <div class="card mb-2"><div class="card-body">
+        <h3 class="h6">@n.Title <small class="text-muted">@n.PostedDate.ToString("yyyy-MM-dd")</small></h3>
+        <p class="mb-0">@n.Message</p>
+    </div></div>
+}

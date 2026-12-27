@@ -1,0 +1,38 @@
+@model List<AllocationReadDTO>
+@{
+    ViewData["Title"] = "My Room";
+    var room = ViewBag.Room as RoomReadDTO;
+}
+
+<h1 class="h3 mb-3">My Room</h1>
+@if (room == null)
+{
+    <div class="alert alert-info">You do not have a room allocated yet. Please contact the warden.</div>
+}
+else
+{
+    <div class="card mb-4 col-lg-6"><div class="card-body">
+        <h2 class="h5">Room @room.RoomNo</h2>
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Floor</dt><dd class="col-sm-8">@room.Floor</dd>
+            <dt class="col-sm-4">Type</dt><dd class="col-sm-8">@room.Type</dd>
+            <dt class="col-sm-4">Monthly rent</dt><dd class="col-sm-8">@room.MonthlyRent.ToString("0.00")</dd>
+        </dl>
+    </div></div>
+}
+
+<h2 class="h5">Allocation history</h2>
+<table class="table table-striped">
+    <thead><tr><th>Room</th><th>From</th><th>To</th><th>Status</th></tr></thead>
+    <tbody>
+        @foreach (var x in Model)
+        {
+            <tr>
+                <td>@x.RoomNo</td>
+                <td>@x.FromDate.ToString("yyyy-MM-dd")</td>
+                <td>@(x.ToDate?.ToString("yyyy-MM-dd") ?? "-")</td>
+                <td><span class="badge @(x.IsActive ? "bg-success" : "bg-secondary")">@(x.IsActive ? "Active" : "Ended")</span></td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,45 @@
+@model List<UserReadDTO>
+@{ ViewData["Title"] = "Users"; }
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Users</h1>
+    <a asp-action="Create" class="btn btn-primary">Add user</a>
+</div>
+
+<div class="row g-2 mb-3">
+    <div class="col-md-5">
+        <input id="searchBox" type="search" class="form-control" placeholder="Search by username" aria-label="Search" />
+    </div>
+    <div class="col-md-3">
+        <select id="filterBox" class="form-select" aria-label="All roles">
+            <option value="">All roles</option><option value="Admin">Admin</option><option value="Warden">Warden</option><option value="Student">Student</option>
+        </select>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead><tr><th>Username</th><th>Role</th><th>Student ID</th><th>Options</th></tr></thead>
+        <tbody id="dataRows">
+            @foreach (var x in Model)
+            {
+                <tr data-search="@x.Username.ToLower()" data-filter="@x.Role">
+                    <td>@x.Username</td>
+                    <td>@x.Role</td>
+                    <td>@(x.StudentId?.ToString() ?? "-")</td>
+                    <td class="text-nowrap">
+                        <a asp-action="Edit" asp-route-id="@x.Id" class="btn btn-info btn-sm">Edit</a>
+                        <form asp-action="Delete" asp-route-id="@x.Id" method="post" class="d-inline" onsubmit="return confirm('Delete this user?')">
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<p id="noResult" class="text-muted" hidden>No matching records.</p>
+
+@section Scripts {
+    <script src="~/js/tableSearch.js" asp-append-version="true"></script>
+}

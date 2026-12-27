@@ -1,0 +1,47 @@
+@model List<RoomReadDTO>
+@{ ViewData["Title"] = "Rooms"; }
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Rooms</h1>
+    <a asp-action="Create" class="btn btn-primary">Add room</a>
+</div>
+
+<div class="row g-2 mb-3">
+    <div class="col-md-5">
+        <input id="searchBox" type="search" class="form-control" placeholder="Search by room number or floor" aria-label="Search" />
+    </div>
+    <div class="col-md-3">
+        <select id="filterBox" class="form-select" aria-label="All types">
+            <option value="">All types</option><option value="Single">Single</option><option value="Double">Double</option><option value="Triple">Triple</option>
+        </select>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead><tr><th>Room No</th><th>Floor</th><th>Type</th><th>Capacity</th><th>Monthly rent</th><th>Options</th></tr></thead>
+        <tbody id="dataRows">
+            @foreach (var x in Model)
+            {
+                <tr data-search="@($"{x.RoomNo} floor {x.Floor}".ToLower())" data-filter="@x.Type">
+                    <td>@x.RoomNo</td>
+                    <td>@x.Floor</td>
+                    <td>@x.Type</td>
+                    <td>@x.Capacity</td>
+                    <td>@x.MonthlyRent.ToString("0.00")</td>
+                    <td class="text-nowrap">
+                        <a asp-action="Edit" asp-route-id="@x.Id" class="btn btn-info btn-sm">Edit</a>
+                        <form asp-action="Delete" asp-route-id="@x.Id" method="post" class="d-inline" onsubmit="return confirm('Delete this room?')">
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<p id="noResult" class="text-muted" hidden>No matching records.</p>
+
+@section Scripts {
+    <script src="~/js/tableSearch.js" asp-append-version="true"></script>
+}

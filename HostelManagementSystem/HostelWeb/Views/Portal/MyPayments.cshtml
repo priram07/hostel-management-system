@@ -1,0 +1,33 @@
+@model List<PaymentReadDTO>
+@{ ViewData["Title"] = "My Payments"; }
+
+<h1 class="h3 mb-3">My Payments</h1>
+<div class="row g-2 mb-3">
+    <div class="col-md-5">
+        <input id="searchBox" type="search" class="form-control" placeholder="Search by month (like 2026-12)" aria-label="Search" />
+    </div>
+    <div class="col-md-3">
+        <select id="filterBox" class="form-select" aria-label="All statuses">
+            <option value="">All statuses</option><option value="Pending">Pending</option><option value="Paid">Paid</option>
+        </select>
+    </div>
+</div>
+<table class="table table-striped">
+    <thead><tr><th>Month</th><th>Amount</th><th>Status</th><th>Paid date</th></tr></thead>
+    <tbody id="dataRows">
+        @foreach (var x in Model)
+        {
+            <tr data-search="@x.Month" data-filter="@x.Status">
+                <td>@x.Month</td>
+                <td>@x.Amount.ToString("0.00")</td>
+                <td><span class="badge @(x.Status == "Paid" ? "bg-success" : "bg-warning text-dark")">@x.Status</span></td>
+                <td>@(x.PaidDate?.ToString("yyyy-MM-dd") ?? "-")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<p id="noResult" class="text-muted" hidden>No matching payments.</p>
+
+@section Scripts {
+    <script src="~/js/tableSearch.js" asp-append-version="true"></script>
+}

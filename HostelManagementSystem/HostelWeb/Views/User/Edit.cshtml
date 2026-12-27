@@ -1,0 +1,41 @@
+@model UserUpdateDTO
+@{ ViewData["Title"] = "Edit user"; }
+
+<h1 class="h3 mb-3">Edit user</h1>
+<p class="text-muted">Username: <strong>@ViewBag.Username</strong></p>
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="col-lg-6">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Role" class="form-label"></label>
+        <select asp-for="Role" class="form-select" asp-items="@((SelectList)ViewBag.Roles)"></select>
+        <span asp-validation-for="Role" class="text-danger"></span>
+    </div>
+    <div class="mb-3" id="studentBox">
+        <label asp-for="StudentId" class="form-label"></label>
+        <select asp-for="StudentId" class="form-select" asp-items="@((SelectList)ViewBag.Students)">
+            <option value="">-- Select student --</option>
+        </select>
+        <span asp-validation-for="StudentId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="NewPassword" class="form-label"></label>
+        <input asp-for="NewPassword" type="password" class="form-control" />
+        <span asp-validation-for="NewPassword" class="text-danger"></span>
+        <div class="form-text">Leave empty to keep the current password.</div>
+    </div>
+    <button type="submit" class="btn btn-primary">Save changes</button>
+    <a asp-action="Index" class="btn btn-link">Back to list</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // the student dropdown is only needed for the Student role
+        const role = document.getElementById('Role');
+        const studentBox = document.getElementById('studentBox');
+        function toggleStudent() { studentBox.hidden = role.value !== 'Student'; }
+        role.addEventListener('change', toggleStudent);
+        toggleStudent();
+    </script>
+}

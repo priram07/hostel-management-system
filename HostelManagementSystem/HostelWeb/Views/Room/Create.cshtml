@@ -1,0 +1,13 @@
+@model RoomCreateDTO
+@{ ViewData["Title"] = "Add room"; }
+
+<h1 class="h3 mb-3">Add room</h1>
+<form asp-action="Create" method="post" class="col-lg-8">
+    <partial name="_Form" />
+    <button type="submit" class="btn btn-primary">Add room</button>
+    <a asp-action="Index" class="btn btn-link">Back to list</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

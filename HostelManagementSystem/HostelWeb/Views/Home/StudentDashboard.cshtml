@@ -1,0 +1,32 @@
+@model StudentDashboardViewModel
+@{ ViewData["Title"] = "Dashboard"; }
+
+<h1 class="h3 mb-3">Welcome, @Context.Session.GetString("UserName")</h1>
+<div class="row g-3">
+    <div class="col-md-4"><div class="card text-center h-100"><div class="card-body">
+        <div class="display-6">@(Model.Room != null ? Model.Room.RoomNo : "-")</div><div class="text-muted">My room</div>
+    </div></div></div>
+    <div class="col-md-4">
+        <div class="card text-center h-100"><div class="card-body">
+            <div class="display-6">@Model.PendingPayments</div><div class="text-muted">Pending payments</div>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center h-100"><div class="card-body">
+            <div class="display-6">@Model.OpenComplaints</div><div class="text-muted">Open complaints</div>
+        </div></div>
+    </div>
+</div>
+
+<h2 class="h5 mt-4">Latest notices</h2>
+@if (Model.Notices.Count == 0)
+{
+    <p class="text-muted">No notices yet.</p>
+}
+@foreach (var n in Model.Notices)
+{
+    <div class="card mb-2"><div class="card-body">
+        <h3 class="h6">@n.Title <small class="text-muted">@n.PostedDate.ToString("yyyy-MM-dd")</small></h3>
+        <p class="mb-0">@n.Message</p>
+    </div></div>
+}
