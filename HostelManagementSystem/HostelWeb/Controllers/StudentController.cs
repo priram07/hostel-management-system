@@ -35,7 +35,7 @@ namespace HostelWeb.Controllers
 
         public IActionResult Create()
         {
-            return View(new StudentCreateDTO());
+            return View(new StudentCreateDTO { JoiningDate = DateTime.Today });
         }
 
         [HttpPost]

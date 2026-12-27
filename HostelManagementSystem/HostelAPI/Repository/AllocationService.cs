@@ -78,6 +78,11 @@ namespace HostelAPI.Repository
             if (room == null)
                 return ServiceResult.Fail("Room not found");
 
+            var today = DateTime.Today;
+            bool willBeActive = allocation.ToDate == null || allocation.ToDate >= today;
+            if (willBeActive && this.dbContext.Allocations.Any(a => a.StudentId == data.StudentId && a.Id != id && (a.ToDate == null || a.ToDate >= today)))
+                return ServiceResult.Fail("This student already has an active room allocation");
+
             if (Occupants(room.Id, id) >= room.Capacity)
                 return ServiceResult.Fail("This room is full");
 
