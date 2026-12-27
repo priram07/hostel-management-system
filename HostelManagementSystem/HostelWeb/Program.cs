@@ -1,6 +1,9 @@
 using HostelWeb.Mapping;
 using HostelWeb.Services;
+<<<<<<< HEAD
 using Microsoft.AspNetCore.Mvc;
+=======
+>>>>>>> 7406a3ba36e04d8c21cc01642d0a57f99b5e3148
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -34,6 +37,27 @@ builder.Services.AddAuthentication("MyCookieAuth")
         options.SlidingExpiration = true;
     });
 
+builder.Services.AddHttpClient<ApiService>();
+
+builder.Services.AddAutoMapper(cfg => cfg.AddProfile<MappingProfile>());
+
+builder.Services.AddDistributedMemoryCache();
+
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromMinutes(30);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
+
+builder.Services.AddAuthentication("MyCookieAuth")
+    .AddCookie("MyCookieAuth", options =>
+    {
+        options.LoginPath = "/Account/Login";
+        options.AccessDeniedPath = "/Account/AccessDenied";
+        options.Cookie.HttpOnly = true;
+    });
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -47,9 +71,13 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseRouting();
 
+<<<<<<< HEAD
 app.UseSession();
+=======
+>>>>>>> 7406a3ba36e04d8c21cc01642d0a57f99b5e3148
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseSession();
 
 app.MapStaticAssets();
 
