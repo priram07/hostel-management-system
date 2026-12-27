@@ -3,7 +3,11 @@
     "",
     "\\HostelManagementSystem",
     "\\HostelManagementSystem\\HostelAPI",
+    "\\HostelManagementSystem\\HostelAPI\\Controllers",
+    "\\HostelManagementSystem\\HostelAPI\\Data",
+    "\\HostelManagementSystem\\HostelAPI\\Models",
     "\\HostelManagementSystem\\HostelWeb"
   ],
+  "SelectedNode": "\\HostelManagementSystem\\HostelAPI\\Data\\AppDbContext.cs",
   "PreviewInSolutionExplorer": false
 }
