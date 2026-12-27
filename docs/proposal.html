@@ -22,9 +22,9 @@ pre{font:8pt/1.4 "Courier New",monospace;margin:0 0 2mm 3mm;color:#333;break-ins
 <li><b>HostelWeb:</b> An ASP.NET Core MVC project with Razor views. It calls the API using HttpClient and handles login, session and cookies.</li></ul>
 <h2>2. Roles and Permissions</h2>
 <table><tr><th>Role<th>Permissions</tr>
-<tr><td><b>Admin</b><td>Everything: manage users (including creating wardens), rooms, students, allocations, payments, complaints and notices.</tr>
+<tr><td><b>Admin</b><td>Everything: manage users (including creating warden and student accounts), rooms, students, allocations, payments, complaints and notices.</tr>
 <tr><td><b>Warden</b><td>Manage students and rooms, allocate rooms, record payments, handle complaints and post notices.</tr>
-<tr><td><b>Student</b><td>Register; view own profile, room, payments and notices; submit complaints.</tr></table>
+<tr><td><b>Student</b><td>View own profile, room, payments and notices; submit complaints.</tr></table>
 <h2>3. Main Modules</h2>
 <table><tr><th>Module<th>Main fields</tr>
 <tr><td>User<td>Username, PasswordHash, Role (Admin, Warden, Student), StudentId (only for students)</tr>
@@ -45,18 +45,18 @@ pre{font:8pt/1.4 "Courier New",monospace;margin:0 0 2mm 3mm;color:#333;break-ins
 <p><b>Where to validate:</b> Validate on the server side through DTOs and models, and show browser-side messages using asp-validation-for and jQuery validation. When a business rule fails, the API returns a message and the website shows it on the form.</p>
 <h2>5. Authentication, Authorization, Session and Cookies</h2>
 <ul><li><b>Login:</b> The website checks the username and password against the API. Passwords are stored as SHA-256 hashes, never as plain text.</li>
-<li><b>Registration:</b> Public registration always creates a Student account. Only the Admin can create Warden and Admin accounts.</li>
+<li><b>Accounts:</b> There is no public registration. Only the Admin can create Admin, Warden and Student accounts.</li>
 <li><b>Session:</b> Store UserName, UserRole and StudentId after login. Clear the session on logout.</li>
 <li><b>Cookies:</b> An HttpOnly login cookie keeps the user logged in. "Remember me" keeps it for 14 days. A small Theme cookie remembers light or dark mode.</li>
 <li><b>Authorization:</b> A CustomAuthorizeAttribute protects the pages, for example [CustomAuthorize("Admin", "Warden")]. Users who are not logged in go to the Login page, and users with the wrong role go to the Access Denied page.</li>
 <li><b>Data access:</b> A student may open only their own records. StudentId always comes from the session, never from the URL.</li></ul>
 <h2>6. Razor View Pages</h2>
-<h3>Account pages</h3><ul><li>Login, Register (for students), Profile (for students) and Access Denied.</li></ul>
+<h3>Account pages</h3><ul><li>Login and Access Denied.</li></ul>
 <h3>Dashboard</h3><ul><li>The Admin and Warden see students, rooms, rooms with a free bed, active allocations, pending payments and open complaints. Students see their room, pending payments and open complaints. Everyone sees the latest notices.</li></ul>
 <h3>Lists and forms</h3><ul><li>JavaScript search on every list, with filters such as room type, payment status and complaint status. Payments can also be searched by month.</li><li>Create and Edit forms for the modules that need them.</li><li>Use dropdowns in forms, such as rooms in an allocation form and students in a payment form.</li></ul>
-<h3>Student portal</h3><ul><li>My Room, My Payments, My Complaints and Notices.</li></ul>
+<h3>Student portal</h3><ul><li>My Profile, My Room, My Payments, My Complaints and Notices.</li></ul>
 <h2>7. Web API</h2>
-<p>Create REST endpoints: api/Rooms, api/Students, api/Users, api/Allocations, api/Payments, api/Complaints, api/Notices, api/Auth/login and api/Auth/register. Test the endpoints with Scalar.</p>
+<p>Create REST endpoints: api/Rooms, api/Students, api/Users, api/Allocations, api/Payments, api/Complaints, api/Notices and api/Auth/login. Test the endpoints with Scalar.</p>
 <p>Login and role checks are done in the website. The API has no login check of its own, so it is meant to run only on the local computer for this course project.</p>
 <h2>8. Third-Party API</h2>
 <p><b>Google reCAPTCHA</b> protects the login page. The website sends the reCAPTCHA response to Google for checking before it tries to log the user in. The keys are kept in appsettings.json, and Google's published test keys are used during development.</p>
