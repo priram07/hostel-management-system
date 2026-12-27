@@ -385,6 +385,30 @@ a:focus-visible, button:focus-visible, .btn:focus-visible, .nav-link:focus-visib
   box-shadow: none;
 }
 
+/* Small laptops: fit the whole menu on one line */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .navbar {
+    --bs-navbar-nav-link-padding-x: 0.25rem;
+    --bs-navbar-brand-font-size: 1.1rem;
+  }
+
+  .navbar .nav-link {
+    font-size: 0.9rem;
+  }
+
+  .navbar .btn {
+    white-space: nowrap;
+  }
+
+  .navbar .text-muted {
+    max-width: 8rem;
+    overflow: hidden;
+    font-size: 0.9rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
 /* Small screens */
 @media (max-width: 991.98px) {
   .navbar-collapse .d-flex {
