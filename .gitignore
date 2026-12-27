@@ -7,3 +7,6 @@ obj/
 docs/*
 !docs/proposal.html
 !docs/Hostel_Management_System_Project_Plan_Updated.pdf
+
+# Own database connection (local only)
+appsettings.Local.json

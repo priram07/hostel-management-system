@@ -8,6 +8,9 @@ using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Optional file for a different SQL Server on your own PC (not in git)
+builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true);
+
 // Add services to the container.
 
 builder.Services.AddControllers();
