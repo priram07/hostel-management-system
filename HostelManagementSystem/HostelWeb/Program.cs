@@ -12,6 +12,7 @@ builder.Services.AddControllersWithViews(options =>
 });
 
 builder.Services.AddHttpClient<ApiService>();
+builder.Services.AddHttpClient<CaptchaService>();
 builder.Services.AddAutoMapper(cfg => cfg.AddProfile<MappingProfile>());
 
 builder.Services.AddDistributedMemoryCache(); // Required for session

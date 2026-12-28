@@ -9,10 +9,12 @@ namespace HostelWeb.Controllers
     public class AccountController : Controller
     {
         private readonly ApiService _api;
+        private readonly CaptchaService _captcha;
 
-        public AccountController(ApiService api)
+        public AccountController(ApiService api, CaptchaService captcha)
         {
             this._api = api;
+            this._captcha = captcha;
         }
 
         public IActionResult Login()
@@ -28,6 +30,21 @@ namespace HostelWeb.Controllers
         {
             if (!ModelState.IsValid)
                 return View(model);
+
+            try
+            {
+                var token = Request.Form["g-recaptcha-response"].ToString();
+                if (!_captcha.Verify(token))
+                {
+                    ModelState.AddModelError("", "Please tick the \"I'm not a robot\" box");
+                    return View(model);
+                }
+            }
+            catch (Exception)
+            {
+                ModelState.AddModelError("", "Could not reach Google reCAPTCHA. Check your internet connection.");
+                return View(model);
+            }
 
             ApiResult result;
             try
