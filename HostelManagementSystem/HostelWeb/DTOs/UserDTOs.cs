@@ -16,7 +16,7 @@ namespace HostelWeb.DTOs
         [AllowedValues("Admin", "Warden", "Student", ErrorMessage = "Role must be Admin, Warden or Student")]
         public string Role { get; set; } = string.Empty;
 
-        // Required only when Role is Student
+    
         [Display(Name = "Student")]
         public int? StudentId { get; set; }
     }
@@ -34,7 +34,7 @@ namespace HostelWeb.DTOs
 
         public int? StudentId { get; set; }
 
-        // Leave empty to keep the current password
+      
         [StringLength(50, MinimumLength = 6, ErrorMessage = "Password must be 6 to 50 characters")]
         [Display(Name = "New Password")]
         public string? NewPassword { get; set; }
@@ -43,8 +43,11 @@ namespace HostelWeb.DTOs
     public class UserReadDTO
     {
         public int Id { get; set; }
+
         public string Username { get; set; } = string.Empty;
+
         public string Role { get; set; } = string.Empty;
+
         [Display(Name = "Student")]
         public int? StudentId { get; set; }
     }

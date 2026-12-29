@@ -18,7 +18,6 @@ namespace HostelAPI.Repository
             return this.dbContext.Rooms.OrderBy(x => x.RoomNo).ToList();
         }
 
-        // Rooms that still have a free bed
         public List<Room> GetAvailable()
         {
             var today = DateTime.Today;

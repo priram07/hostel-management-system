@@ -16,7 +16,7 @@ namespace HostelWeb.Controllers
             this._api = api;
         }
 
-        // Dashboard: different for staff and students
+        // Dashboard
         [CustomAuthorize]
         public IActionResult Index()
         {
@@ -57,7 +57,7 @@ namespace HostelWeb.Controllers
             });
         }
 
-        // Theme cookie: light or dark
+        // Theme cookie
         public IActionResult Theme(string mode)
         {
             Response.Cookies.Append("Theme", mode == "dark" ? "dark" : "light",

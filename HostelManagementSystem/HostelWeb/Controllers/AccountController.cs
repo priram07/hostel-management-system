@@ -64,7 +64,7 @@ namespace HostelWeb.Controllers
                 return View(model);
             }
 
-            // Claims: who the user is and which role they have
+            // Claims
             var claims = new List<Claim>
             {
                 new Claim(ClaimTypes.Name, user.Username),
@@ -77,7 +77,7 @@ namespace HostelWeb.Controllers
             var identity = new ClaimsIdentity(claims, "MyCookieAuth");
             var principal = new ClaimsPrincipal(identity);
 
-            // Cookie: "Remember me" keeps the login for 14 days, otherwise 30 minutes
+            // Cookie
             var properties = new AuthenticationProperties
             {
                 IsPersistent = model.RememberMe,
@@ -85,7 +85,7 @@ namespace HostelWeb.Controllers
             };
             await HttpContext.SignInAsync("MyCookieAuth", principal, properties);
 
-            // Session: keep the user info for quick access
+            // Session
             HttpContext.Session.Clear();
             HttpContext.Session.SetString("UserName", user.Username);
             HttpContext.Session.SetString("UserRole", user.Role);

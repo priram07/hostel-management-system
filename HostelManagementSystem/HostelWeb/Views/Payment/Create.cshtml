@@ -11,27 +11,32 @@
         </select>
         <span asp-validation-for="StudentId" class="text-danger"></span>
     </div>
+
     <div class="mb-3">
         <label asp-for="Month" class="form-label"></label>
         <input asp-for="Month" type="month" class="form-control" />
         <span asp-validation-for="Month" class="text-danger"></span>
     </div>
+
     <div class="mb-3">
         <label asp-for="Amount" class="form-label"></label>
         <input asp-for="Amount" class="form-control" />
         <span asp-validation-for="Amount" class="text-danger"></span>
     </div>
+
     <div class="mb-3">
         <label asp-for="Status" class="form-label"></label>
         <select asp-for="Status" class="form-select" asp-items="@((SelectList)ViewBag.Statuses)"></select>
         <span asp-validation-for="Status" class="text-danger"></span>
     </div>
+
     <div class="mb-3">
         <label asp-for="PaidDate" class="form-label"></label>
         <input asp-for="PaidDate" type="date" class="form-control" />
         <span asp-validation-for="PaidDate" class="text-danger"></span>
         <div class="form-text">Leave empty to use today when the status is Paid.</div>
     </div>
+
     <button type="submit" class="btn btn-primary">Add payment</button>
     <a asp-action="Index" class="btn btn-link">Back to list</a>
 </form>

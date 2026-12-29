@@ -34,7 +34,7 @@ namespace HostelAPI.Repository
             return Query().FirstOrDefault(x => x.Id == id);
         }
 
-        // Number of students currently living in a room (optionally ignoring one allocation)
+        // Number of students currently living in a room 
         private int Occupants(int roomId, int? ignoreAllocationId = null)
         {
             var today = DateTime.Today;

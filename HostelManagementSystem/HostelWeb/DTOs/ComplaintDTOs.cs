@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace HostelWeb.DTOs
 {
-    // New complaints always start as "Open"
+    
     public class ComplaintCreateDTO
     {
         [Range(1, int.MaxValue, ErrorMessage = "Select a student")]
@@ -39,11 +39,16 @@ namespace HostelWeb.DTOs
     public class ComplaintReadDTO
     {
         public int Id { get; set; }
+
         [Display(Name = "Student")]
         public int StudentId { get; set; }
+
         public string StudentName { get; set; } = string.Empty;
+
         public string Title { get; set; } = string.Empty;
+
         public string Description { get; set; } = string.Empty;
+
         public string Status { get; set; } = string.Empty;
     }
 }

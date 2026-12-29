@@ -25,7 +25,6 @@ namespace HostelAPI.Controllers
             return Ok(this.mapper.Map<List<RoomReadDTO>>(this.roomService.GetAll()));
         }
 
-        // Rooms that still have a free bed (for the allocation form)
         [HttpGet("available")]
         public IActionResult GetAvailable()
         {

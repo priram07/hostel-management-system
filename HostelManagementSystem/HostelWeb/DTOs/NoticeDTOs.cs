@@ -22,8 +22,11 @@ namespace HostelWeb.DTOs
     public class NoticeReadDTO
     {
         public int Id { get; set; }
+
         public string Title { get; set; } = string.Empty;
+
         public string Message { get; set; } = string.Empty;
+
         public DateTime PostedDate { get; set; }
     }
 }

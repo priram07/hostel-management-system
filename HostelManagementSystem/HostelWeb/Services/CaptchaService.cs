@@ -2,17 +2,21 @@ using Newtonsoft.Json.Linq;
 
 namespace HostelWeb.Services
 {
-    // Asks Google if the "I'm not a robot" box was really ticked
+
     public class CaptchaService
     {
         private readonly HttpClient _httpClient;
+
         private readonly string _secretKey;
+
         private readonly bool _enabled;
 
         public CaptchaService(HttpClient httpClient, IConfiguration configuration)
         {
             this._httpClient = httpClient;
+
             this._secretKey = configuration["Recaptcha:SecretKey"] ?? "";
+
             this._enabled = configuration.GetValue("Recaptcha:Enabled", true);
 
             this._httpClient.Timeout = TimeSpan.FromSeconds(10);
@@ -20,7 +24,7 @@ namespace HostelWeb.Services
 
         public bool Verify(string? token)
         {
-            // "Enabled": false in appsettings.json turns the check off, for example when there is no internet
+            
             if (!this._enabled)
                 return true;
 

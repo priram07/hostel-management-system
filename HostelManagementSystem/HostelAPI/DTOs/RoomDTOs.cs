@@ -31,10 +31,15 @@ namespace HostelAPI.DTOs
     public class RoomReadDTO
     {
         public int Id { get; set; }
+
         public string RoomNo { get; set; } = string.Empty;
+
         public int Floor { get; set; }
+
         public string Type { get; set; } = string.Empty;
+
         public int Capacity { get; set; }
+
         public double MonthlyRent { get; set; }
     }
 }

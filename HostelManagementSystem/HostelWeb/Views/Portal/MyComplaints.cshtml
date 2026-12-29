@@ -7,16 +7,19 @@
     <h2 class="h5">New complaint</h2>
     <form asp-action="MyComplaints" method="post">
         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
         <div class="mb-3">
             <label asp-for="NewComplaint.Title" class="form-label"></label>
             <input asp-for="NewComplaint.Title" class="form-control" />
             <span asp-validation-for="NewComplaint.Title" class="text-danger"></span>
         </div>
+
         <div class="mb-3">
             <label asp-for="NewComplaint.Description" class="form-label"></label>
             <textarea asp-for="NewComplaint.Description" class="form-control" rows="3"></textarea>
             <span asp-validation-for="NewComplaint.Description" class="text-danger"></span>
         </div>
+
         <button type="submit" class="btn btn-primary">Submit complaint</button>
     </form>
 </div></div>

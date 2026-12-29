@@ -48,12 +48,18 @@ namespace HostelWeb.DTOs
     public class PaymentReadDTO
     {
         public int Id { get; set; }
+
         [Display(Name = "Student")]
         public int StudentId { get; set; }
+
         public string StudentName { get; set; } = string.Empty;
+
         public string Month { get; set; } = string.Empty;
+
         public double Amount { get; set; }
+
         public string Status { get; set; } = string.Empty;
+
         [Display(Name = "Paid Date")]
         public DateTime? PaidDate { get; set; }
     }

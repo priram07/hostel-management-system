@@ -33,11 +33,16 @@ namespace HostelWeb.DTOs
     public class RoomReadDTO
     {
         public int Id { get; set; }
+
         [Display(Name = "Room No")]
         public string RoomNo { get; set; } = string.Empty;
+
         public int Floor { get; set; }
+
         public string Type { get; set; } = string.Empty;
+
         public int Capacity { get; set; }
+
         [Display(Name = "Monthly Rent")]
         public double MonthlyRent { get; set; }
     }

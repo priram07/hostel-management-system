@@ -25,7 +25,6 @@ namespace HostelAPI.Controllers
             return Ok(this.mapper.Map<List<PaymentReadDTO>>(this.paymentService.GetAll()));
         }
 
-        // For the student portal: "My Payments"
         [HttpGet("student/{studentId:int}")]
         public IActionResult GetByStudent(int studentId)
         {

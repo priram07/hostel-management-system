@@ -60,17 +60,24 @@ namespace HostelWeb.DTOs
     public class AllocationReadDTO
     {
         public int Id { get; set; }
+
         [Display(Name = "Student")]
         public int StudentId { get; set; }
+
         public string StudentName { get; set; } = string.Empty;
+
         [Display(Name = "Room")]
         public int RoomId { get; set; }
+
         [Display(Name = "Room No")]
         public string RoomNo { get; set; } = string.Empty;
+
         [Display(Name = "From Date")]
         public DateTime FromDate { get; set; }
+
         [Display(Name = "To Date")]
         public DateTime? ToDate { get; set; }
+
         public bool IsActive { get; set; }
     }
 }

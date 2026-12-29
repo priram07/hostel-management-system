@@ -25,7 +25,6 @@ namespace HostelAPI.Controllers
             return Ok(this.mapper.Map<List<AllocationReadDTO>>(this.allocationService.GetAll()));
         }
 
-        // For the student portal: "My Room"
         [HttpGet("student/{studentId:int}")]
         public IActionResult GetByStudent(int studentId)
         {

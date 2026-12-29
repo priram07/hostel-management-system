@@ -2,7 +2,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace HostelAPI.Validation
 {
-    // Custom validation: joining date must be a real date and cannot be in the future
     public class JoiningDateAttribute : ValidationAttribute
     {
         protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)

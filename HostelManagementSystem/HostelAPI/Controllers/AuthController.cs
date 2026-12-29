@@ -18,7 +18,6 @@ namespace HostelAPI.Controllers
             this.mapper = mapper;
         }
 
-        // Returns the user's role (and StudentId) so the website can store them in the session
         [HttpPost("login")]
         public IActionResult Login(LoginDTO login)
         {

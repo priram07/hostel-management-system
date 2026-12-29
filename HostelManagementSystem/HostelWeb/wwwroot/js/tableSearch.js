@@ -1,4 +1,3 @@
-// Filter table rows or notice cards by search text and optional dropdown.
 const searchBox = document.getElementById("searchBox");
 const filterBox = document.getElementById("filterBox");
 const dataRows = document.getElementById("dataRows");
@@ -29,5 +28,4 @@ if (filterBox) {
     filterBox.addEventListener("change", filterRows);
 }
 
-// Run once on load in case the browser restores previous input.
 filterRows();

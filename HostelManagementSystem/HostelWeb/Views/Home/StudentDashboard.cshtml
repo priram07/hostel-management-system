@@ -6,15 +6,18 @@
     <div class="col-md-4"><div class="card text-center h-100"><div class="card-body">
         <div class="display-6">@(Model.Room != null ? Model.Room.RoomNo : "-")</div><div class="text-muted">My room</div>
     </div></div></div>
+
     <div class="col-md-4">
         <div class="card text-center h-100"><div class="card-body">
             <div class="display-6">@Model.PendingPayments</div><div class="text-muted">Pending payments</div>
         </div></div>
+
     </div>
     <div class="col-md-4">
         <div class="card text-center h-100"><div class="card-body">
             <div class="display-6">@Model.OpenComplaints</div><div class="text-muted">Open complaints</div>
         </div></div>
+
     </div>
 </div>
 

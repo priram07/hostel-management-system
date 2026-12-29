@@ -53,12 +53,19 @@ namespace HostelAPI.DTOs
     public class AllocationReadDTO
     {
         public int Id { get; set; }
+
         public int StudentId { get; set; }
+
         public string StudentName { get; set; } = string.Empty;
+
         public int RoomId { get; set; }
+
         public string RoomNo { get; set; } = string.Empty;
+
         public DateTime FromDate { get; set; }
+
         public DateTime? ToDate { get; set; }
+
         public bool IsActive { get; set; }
     }
 }

@@ -7,11 +7,13 @@
         <input asp-for="RoomNo" class="form-control" />
         <span asp-validation-for="RoomNo" class="text-danger"></span>
     </div>
+
     <div class="col-md-6 mb-3">
         <label asp-for="Floor" class="form-label"></label>
         <input asp-for="Floor" type="number" class="form-control" />
         <span asp-validation-for="Floor" class="text-danger"></span>
     </div>
+
     <div class="col-md-4 mb-3">
         <label asp-for="Type" class="form-label"></label>
         <select asp-for="Type" class="form-select" asp-items="@(new SelectList(new[] { "Single", "Double", "Triple" }))">
@@ -19,14 +21,17 @@
         </select>
         <span asp-validation-for="Type" class="text-danger"></span>
     </div>
+
     <div class="col-md-4 mb-3">
         <label asp-for="Capacity" class="form-label"></label>
         <input asp-for="Capacity" type="number" class="form-control" />
         <span asp-validation-for="Capacity" class="text-danger"></span>
     </div>
+
     <div class="col-md-4 mb-3">
         <label asp-for="MonthlyRent" class="form-label"></label>
         <input asp-for="MonthlyRent" class="form-control" />
         <span asp-validation-for="MonthlyRent" class="text-danger"></span>
     </div>
+
 </div>

@@ -34,7 +34,6 @@ namespace HostelAPI.Repository
             return Query().FirstOrDefault(x => x.Id == id);
         }
 
-        // Paid needs a paid date, Pending must not have one
         private static void FixPaidDate(Payment payment)
         {
             if (payment.Status == "Paid")

@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace HostelWeb.Controllers
 {
-    // Student portal: a student only sees their own data (StudentId comes from the session)
+    // Student portal
     [CustomAuthorize("Student")]
     public class PortalController : Controller
     {
@@ -54,7 +54,7 @@ namespace HostelWeb.Controllers
         [HttpPost]
         public IActionResult MyComplaints(MyComplaintsViewModel model)
         {
-            // never trust a student id from the form, use the session
+            
             model.NewComplaint.StudentId = StudentId;
             ModelState.Remove("NewComplaint.StudentId");
 

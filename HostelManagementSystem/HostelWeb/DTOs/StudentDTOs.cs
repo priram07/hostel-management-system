@@ -51,15 +51,23 @@ namespace HostelWeb.DTOs
     public class StudentReadDTO
     {
         public int Id { get; set; }
+
         public string Name { get; set; } = string.Empty;
+
         public string Email { get; set; } = string.Empty;
+
         public string Phone { get; set; } = string.Empty;
+
         public string Department { get; set; } = string.Empty;
+
         [Display(Name = "Guardian Name")]
         public string GuardianName { get; set; } = string.Empty;
+
         [Display(Name = "Guardian Phone")]
         public string GuardianPhone { get; set; } = string.Empty;
+
         public string Address { get; set; } = string.Empty;
+
         [Display(Name = "Joining Date")]
         public DateTime JoiningDate { get; set; }
     }

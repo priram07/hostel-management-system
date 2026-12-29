@@ -25,7 +25,6 @@ namespace HostelAPI.Controllers
             return Ok(this.mapper.Map<List<ComplaintReadDTO>>(this.complaintService.GetAll()));
         }
 
-        // For the student portal: "My Complaints"
         [HttpGet("student/{studentId:int}")]
         public IActionResult GetByStudent(int studentId)
         {

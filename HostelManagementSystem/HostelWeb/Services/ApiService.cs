@@ -7,13 +7,15 @@ namespace HostelWeb.Services
     public class ApiResult
     {
         public bool Success { get; set; }
+
         public string Error { get; set; } = string.Empty;
+
         public string Content { get; set; } = string.Empty;
 
         public T? As<T>() => JsonConvert.DeserializeObject<T>(Content);
     }
 
-    // Small helper so controllers do not repeat the HttpClient code
+
     public class ApiService
     {
         private readonly HttpClient _httpClient;
@@ -65,7 +67,7 @@ namespace HostelWeb.Services
             return result;
         }
 
-        // API errors are plain text, or a validation JSON with an "errors" list
+       
         private static string ReadError(string content)
         {
             if (string.IsNullOrWhiteSpace(content))

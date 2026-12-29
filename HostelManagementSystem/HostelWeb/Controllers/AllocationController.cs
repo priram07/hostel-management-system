@@ -19,7 +19,7 @@ namespace HostelWeb.Controllers
             this._mapper = mapper;
         }
 
-        // Dropdowns: all students, and rooms (only rooms with a free bed for a new allocation)
+        // Dropdowns
         private void LoadLists(bool onlyAvailableRooms)
         {
             var students = _api.Get<List<StudentReadDTO>>("Students") ?? new List<StudentReadDTO>();

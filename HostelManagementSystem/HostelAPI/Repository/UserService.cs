@@ -23,7 +23,6 @@ namespace HostelAPI.Repository
             return this.dbContext.Users.FirstOrDefault(x => x.Id == id);
         }
 
-        // A Student login must be linked to one student, other roles must not be
         private ServiceResult CheckStudentLink(User user, int? ignoreUserId)
         {
             if (user.Role != "Student")

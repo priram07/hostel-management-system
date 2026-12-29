@@ -17,14 +17,14 @@ namespace HostelWeb.Filters
         {
             var user = context.HttpContext.User;
 
-            // Not logged in (no valid login cookie) -> go to the login page
+            // Not logged in 
             if (user.Identity == null || !user.Identity.IsAuthenticated)
             {
                 context.Result = new RedirectToActionResult("Login", "Account", null);
                 return;
             }
 
-            // Session expired but the login cookie is still valid -> fill the session again
+            // Session expired
             var session = context.HttpContext.Session;
             if (string.IsNullOrEmpty(session.GetString("UserRole")))
             {
@@ -35,7 +35,7 @@ namespace HostelWeb.Filters
                     session.SetInt32("StudentId", studentId);
             }
 
-            // Logged in but the role is not allowed -> access denied page
+            // Logged in but the role is not allowed 
             if (_roles.Length > 0 && !_roles.Any(role => user.IsInRole(role)))
             {
                 context.Result = new RedirectToActionResult("AccessDenied", "Account", null);

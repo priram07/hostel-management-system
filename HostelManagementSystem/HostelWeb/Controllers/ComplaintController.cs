@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace HostelWeb.Controllers
 {
-    // Staff handle complaints here. Students submit them from the portal.
+    
     [CustomAuthorize("Admin", "Warden")]
     public class ComplaintController : Controller
     {
